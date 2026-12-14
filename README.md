@@ -1,8 +1,8 @@
 # O Mistério do Festival Ilha do Som
 
-## Autor
+## Integrantes
 
-Gabriel de Alencar Araujo
+Gabriel de Alencar Araujo - Ciência de Dados
 
 ## Sobre o projeto
 
