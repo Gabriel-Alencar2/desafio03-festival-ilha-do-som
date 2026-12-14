@@ -1,5 +1,9 @@
 # O Mistério do Festival Ilha do Som
 
+## Autor
+
+Gabriel de Alencar Araujo
+
 ## Sobre o projeto
 
 Este projeto foi desenvolvido como parte do Desafio 03: O Mistério do Festival Ilha do Som.
@@ -114,6 +118,3 @@ A geração é executada por meio do notebook no Google Colab. Não foi implemen
 - A análise foi realizada com os dados disponíveis para os dois dias do festival.
 - A automação gera relatórios sob demanda, sem atualização programada.
 
-## Autor
-
-Gabriel de Alencar Araujo
