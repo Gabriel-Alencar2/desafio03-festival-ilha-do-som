@@ -14,7 +14,7 @@ A análise busca identificar problemas relacionados a filas, estoque e pagamento
 | Integrante | Trilha |
 |---|---|
 | Gabriel de Alencar Araujo | Ciência de Dados |
-| Adicionar integrante | Informar trilha |
+| Mário Henrique Bezerra Rocha | Ciência de Dados|
 
 ## 🛠️ Tecnologias utilizadas
 
