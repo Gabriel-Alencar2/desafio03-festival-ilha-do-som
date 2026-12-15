@@ -1,120 +1,289 @@
-# O Mistério do Festival Ilha do Som
 
-## Integrantes
+# 🎵 Desafio 03 — O Mistério do Festival Ilha do Som
 
-Gabriel de Alencar Araujo - Ciência de Dados
+## 📌 Sobre o projeto
 
-## Sobre o projeto
+Este projeto foi desenvolvido com o objetivo de investigar os fatores que contribuíram para o prejuízo de aproximadamente 25% nas operações de bares e alimentação do Festival Ilha do Som, realizado em São Luís - MA, apesar do esgotamento dos ingressos.
 
-Este projeto foi desenvolvido como parte do Desafio 03: O Mistério do Festival Ilha do Som.
+A análise busca identificar problemas relacionados a filas, indisponibilidade de estoque e falhas de pagamento, cruzando os relatos do público com os dados de vendas do evento.
 
-O objetivo é investigar os dados de vendas de um festival de música, identificar possíveis problemas operacionais e desenvolver uma rotina em Python para automatizar a geração de relatórios.
+## 👥 Integrantes da equipe
 
-## Tecnologias utilizadas
+| Integrante | Trilha |
+|---|---|
+| Gabriel de Alencar Araujo | Ciência de Dados |
+| Adicionar integrante | Informar trilha |
+
+## 🎯 Objetivos
+
+- Identificar os locais e horários com maior concentração de reclamações.
+- Identificar os principais motivos de reclamação em cada ponto de venda.
+- Verificar a relação entre reclamações e quedas no faturamento.
+- Identificar o ponto crítico da operação.
+- Elaborar recomendações baseadas em dados.
+- Integrar os resultados com a equipe de Automação.
+
+## 🛠️ Tecnologias utilizadas
 
 - Python
 - Pandas
+- Matplotlib
+- Seaborn
+- OpenPyXL
 - Google Colab
-- Excel e CSV
-- GitHub
+- Google Sheets
+- Git e GitHub
 
-## Base de dados
+## 📂 Estrutura do repositório
 
-A análise contempla os dias 14 e 15 de novembro de 2026, considerando informações de quatro setores do festival:
+​```
+desafio03-festival-ilha-do-som/
+│
+├── dados/
+│   ├── vendas_original.csv
+│   ├── vendas_tratada.csv
+│   └── relatos_teste.csv
+│
+├── analise/
+│   ├── analise.ipynb
+│   └── requirements.txt
+│
+├── imagens/
+│   ├── mapa_vendas.png
+│   ├── mapa_relatos_teste.png
+│   ├── bonus_media_estrelas_teste.png
+│   ├── bonus_vendas_horario.png
+│   └── bonus_correlacao_teste.png
+│
+├── relatorios/
+│
+└── README.md
+​```
 
-- Bar Central
-- Bar Lagoa
-- Bar Palco Principal
-- Praça de Alimentação
+## 🔗 Fontes de dados
 
-A base original continha 134 registros e 9 colunas.
+- [Site oficial do festival](https://ilha-do-som.lovable.app/)
+- [Página de feedback](https://ilha-do-som.lovable.app/feedback)
+- [Base oficial de vendas](https://docs.google.com/spreadsheets/d/14GR12s0WB86Ew1_jHdAqYQtolxg8VNIOZexwCBgcTms/edit)
+- [Base oficial de relatos](https://docs.google.com/spreadsheets/d/1Zz6Aa09Vd7Wtu05gt6RCZ0juXn0Z7IXGUIs82TMk29g/edit)
+- [Planilha integrada do Squad](https://docs.google.com/spreadsheets/d/1CDWqYvMlq-CDENtBIW1eOqbKSEDw6ydz7UC6hai_NIQ/edit)
 
-### Tratamento dos dados
+## ⚙️ Metodologia
 
-Foram realizadas as seguintes operações:
+O desenvolvimento do projeto foi dividido nas seguintes etapas:
 
-1. Identificação e remoção de 6 registros duplicados.
-2. Padronização dos nomes dos setores.
-3. Padronização das faixas horárias.
-4. Normalização das informações de estoque.
-5. Conversão dos valores monetários para formato numérico.
-6. Identificação e preservação de 6 registros sem quantidade de vendas informada.
+1. Importação da base original de vendas.
+2. Padronização dos dados e formatos monetários.
+3. Identificação e remoção de registros duplicados.
+4. Validação dos dados tratados.
+5. Criação de relatos fictícios para testes.
+6. Classificação dos relatos por local, horário e motivo.
+7. Agrupamento e cruzamento das bases de vendas e reclamações.
+8. Desenvolvimento de mapas de calor.
+9. Cálculo das variações percentuais de faturamento.
+10. Identificação do ponto crítico da operação.
+11. Desenvolvimento de análises complementares.
+12. Integração com a equipe de Automação.
 
-Após o tratamento, a base ficou com 128 registros.
-
-## Principais resultados
+## 📊 Resultados do tratamento de dados
 
 | Indicador | Resultado |
 |---|---:|
+| Registros originais | 134 |
+| Registros após tratamento | 128 |
+| Registros removidos | 6 |
+| Duplicidades restantes | 0 |
+| Pontos de venda | 4 |
+| Faixas horárias | 4 |
 | Faturamento total | R$ 225.993,47 |
-| Vendas registradas | 8.772 |
 | Transações recusadas | 339 |
-| Registros com estoque zerado | 30 |
 
-### Faturamento por setor
+### Faturamento por ponto de venda
 
-| Setor | Faturamento |
+| Ponto de venda | Faturamento |
 |---|---:|
-| Praça de Alimentação | R$ 97.455,65 |
-| Bar Palco Principal | R$ 45.763,06 |
 | Bar Central | R$ 43.726,36 |
 | Bar Lagoa | R$ 39.048,40 |
+| Bar Palco Principal | R$ 45.763,06 |
+| Praça de Alimentação | R$ 97.455,65 |
+| **Total** | **R$ 225.993,47** |
 
-### Principais descobertas
+### Faturamento por faixa horária
 
-**1. Concentração de problemas após as 20h**
+| Faixa horária | Faturamento |
+|---|---:|
+| 16h - 18h | R$ 29.467,78 |
+| 18h - 20h | R$ 60.887,22 |
+| 20h - 22h | R$ 76.324,11 |
+| 22h - 00h | R$ 59.314,36 |
 
-O período entre 20h e 22h apresentou o maior faturamento e concentrou 176 transações recusadas.
+## 🗺️ Mapas de calor
 
-**2. Problemas de abastecimento**
+### Mapa de calor — Vendas
 
-A Praça de Alimentação apresentou 16 dos 30 registros de estoque zerado, representando 53,3% das ocorrências.
+O mapa apresenta a distribuição do faturamento por ponto de venda e faixa horária, considerando os dois dias do festival.
 
-**3. Transações recusadas**
+![Mapa de vendas](imagens/mapa_vendas.png)
 
-O Bar Palco Principal apresentou 109 recusas, sendo o setor com maior número de ocorrências.
+### Mapa de calor — Reclamações
 
-**4. Comparação entre os dias**
+O mapa apresenta a concentração de reclamações por local e horário, utilizando inicialmente uma base fictícia para validação da metodologia.
 
-No segundo dia, as transações recusadas aumentaram aproximadamente 24,5%, enquanto o faturamento apresentou redução de 1,25%.
+![Mapa de reclamações](imagens/mapa_relatos_teste.png)
 
-## Recomendações
+## 🧪 Validação com relatos fictícios
 
-Com base nos resultados, recomenda-se:
+Foram criados 15 relatos fictícios para testar o funcionamento da análise antes da integração com os dados reais da equipe de Automação.
 
-- Revisar o planejamento de abastecimento antes dos horários de pico.
-- Investigar os motivos das transações recusadas.
-- Avaliar o dimensionamento dos caixas nos períodos de maior movimento.
-- Monitorar os indicadores operacionais em intervalos de 30 minutos.
+| Indicador | Resultado |
+|---|---:|
+| Total de relatos fictícios | 15 |
+| Reclamações válidas | 12 |
+| Relatos excluídos da análise de problemas | 3 |
+| Reclamações de estoque | 5 |
+| Reclamações de fila | 4 |
+| Reclamações de pagamento | 3 |
 
-Essas recomendações são baseadas em associações observadas nos dados, sem estabelecer causalidade.
+Os resultados desta etapa são exclusivamente demonstrativos e não representam as conclusões oficiais do festival.
 
-## Automação dos relatórios
+## 🔍 Respostas às perguntas do desafio
 
-Foi desenvolvida uma função em Python que gera automaticamente três relatórios CSV:
+### 1. Onde e quando ocorreram mais reclamações?
 
-- `relatorio_setores.csv`
-- `relatorio_horarios.csv`
-- `relatorio_dias.csv`
+Durante os testes, a maior concentração de reclamações ocorreu na Praça de Alimentação, entre 20h e 22h, com quatro registros.
 
-A rotina utiliza a biblioteca Pandas para agrupar os dados e calcular os indicadores.
+### 2. Qual foi o principal motivo de reclamação em cada local?
 
-A geração é executada por meio do notebook no Google Colab. Não foi implementado agendamento automático.
+| Local | Principal motivo | Quantidade |
+|---|---|---:|
+| Bar Central | Fila | 2 |
+| Bar Lagoa | Fila | 2 |
+| Bar Palco Principal | Pagamento | 2 |
+| Praça de Alimentação | Estoque | 4 |
 
-## Como executar
+### 3. Onde as reclamações coincidiram com quedas nas vendas?
 
-1. Abra o notebook disponível na pasta `notebooks`.
-2. Execute as células na ordem apresentada.
-3. Carregue a planilha original quando necessário.
-4. Execute o tratamento e as análises.
-5. Execute a função `gerar_relatorios(df_final)`.
-6. Consulte os arquivos CSV gerados na pasta `/content/relatorios`.
+Na simulação, o principal ponto crítico identificado foi a Praça de Alimentação, entre 20h e 22h, com quatro reclamações relacionadas ao estoque e uma redução de 18,53% no faturamento em relação à faixa horária anterior.
 
-## Limitações
+As vendas passaram de R$ 33.803,26 para R$ 27.538,66, representando uma redução de R$ 6.264,60.
 
-- Seis registros não possuem quantidade de vendas informada. Portanto, o total de vendas é parcial.
-- As transações recusadas não comprovam perda definitiva de receita.
-- Os registros de estoque zerado representam intervalos com indicação de ruptura, não necessariamente eventos independentes.
-- A análise foi realizada com os dados disponíveis para os dois dias do festival.
-- A automação gera relatórios sob demanda, sem atualização programada.
+**Atenção:** as respostas acima utilizam relatos fictícios e serão atualizadas após a integração dos dados reais.
+
+## 📉 Variações negativas de faturamento
+
+| Local | Faixa horária | Variação |
+|---|---|---:|
+| Bar Central | 22h - 00h | -33,90% |
+| Bar Lagoa | 22h - 00h | -13,74% |
+| Bar Palco Principal | 22h - 00h | -20,02% |
+| Praça de Alimentação | 20h - 22h | -18,53% |
+| Praça de Alimentação | 22h - 00h | -20,97% |
+
+## ⭐ Análises complementares — Bônus
+
+### Bônus 1 — Média de avaliações por local e horário
+
+Análise da média de estrelas atribuídas aos pontos de venda, permitindo identificar períodos com menor satisfação do público.
+
+![Média de avaliações](imagens/bonus_media_estrelas_teste.png)
+
+### Bônus 2 — Concentração de reclamações por autor
+
+Análise da frequência de reclamações por autor, permitindo identificar possíveis concentrações de registros em determinados usuários.
+
+Na base de testes, foram identificados 12 autores distintos, sem repetição entre as reclamações válidas.
+
+### Bônus 3 — Evolução do faturamento
+
+Análise da evolução das vendas ao longo das faixas horárias do festival.
+
+O maior faturamento ocorreu entre 20h e 22h, totalizando R$ 76.324,11.
+
+![Evolução das vendas](imagens/bonus_vendas_horario.png)
+
+### Bônus 4 — Correlação entre reclamações e queda nas vendas
+
+Foi utilizado o coeficiente de correlação de Pearson para avaliar a associação entre a quantidade de reclamações e a intensidade das quedas no faturamento.
+
+Na base de testes, foi obtido um coeficiente de aproximadamente 0,3530, indicando uma associação linear positiva de intensidade limitada.
+
+A correlação não implica causalidade.
+
+![Correlação](imagens/bonus_correlacao_teste.png)
+
+## 🚨 Resumo integrado
+
+A tabela abaixo apresenta os cinco campos destinados à integração com a equipe de Automação.
+
+| Campo | Resultado provisório |
+|---|---|
+| ponto_critico | Praça de Alimentação - 20h às 22h |
+| principal_motivo | Estoque |
+| qtd_relatos_ponto_critico | 4 |
+| variacao_vendas | -18,53% |
+| recomendacoes | Monitoramento de estoque, reforço operacional e melhoria dos sistemas de pagamento |
+
+Os valores acima foram obtidos durante os testes e não devem ser utilizados para o envio do relatório oficial à diretoria.
+
+## 💡 Recomendações preliminares
+
+### 1. Monitoramento de estoque
+
+Implementar mecanismos de acompanhamento de estoque em tempo real, com alertas de disponibilidade e reposição preventiva nos horários de maior demanda.
+
+### 2. Otimização do atendimento
+
+Reforçar as equipes e a quantidade de caixas disponíveis nos períodos de maior movimento, reduzindo filas e possíveis desistências de compra.
+
+### 3. Melhoria dos sistemas de pagamento
+
+Monitorar transações recusadas, garantir a estabilidade da infraestrutura de pagamentos e disponibilizar alternativas em caso de falhas.
+
+As recomendações definitivas serão revisadas após a análise dos relatos reais.
+
+## 🤝 Integração com a Automação
+
+A equipe de Ciência de Dados é responsável pelo tratamento, cruzamento e interpretação das informações.
+
+A equipe de Automação é responsável pela coleta dos relatos reais e pela integração dos resultados com o fluxo automatizado de comunicação.
+
+Após a disponibilização dos relatos reais, os resultados serão atualizados na aba Resumo da planilha integrada para o envio do relatório à diretoria.
+
+## ▶️ Como executar o projeto
+
+1. Clone ou baixe este repositório.
+2. Instale as bibliotecas presentes no arquivo requirements.txt.
+3. Abra o arquivo analise/analise.ipynb no Google Colab.
+4. Disponibilize a base original de vendas no ambiente de execução.
+5. Execute as células do notebook na ordem apresentada.
+
+Instalação das dependências:
+
+​```bash
+pip install -r analise/requirements.txt
+​```
+
+## 📋 Status do projeto
+
+- [x] Importação da base de vendas
+- [x] Tratamento e validação dos dados
+- [x] Criação dos relatos fictícios
+- [x] Cruzamento das bases
+- [x] Desenvolvimento dos mapas de calor
+- [x] Identificação do ponto crítico simulado
+- [x] Desenvolvimento dos quatro bônus
+- [x] Organização do repositório
+- [x] Documentação provisória
+- [ ] Importação dos relatos reais
+- [ ] Atualização dos gráficos e resultados
+- [ ] Preenchimento da aba Resumo
+- [ ] Integração final com a Automação
+- [ ] Validação e entrega definitiva
+
+## 🏁 Conclusão
+
+O projeto demonstra como a análise de dados pode contribuir para a identificação de problemas operacionais, relacionando informações financeiras com a experiência do público.
+
+A metodologia desenvolvida encontra-se validada por meio de testes, permitindo que os resultados sejam atualizados após a disponibilização dos relatos reais e utilizados como suporte à tomada de decisões.
+
 
