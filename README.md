@@ -33,7 +33,7 @@ A análise busca identificar problemas relacionados a filas, estoque e pagamento
 
 ## 🔗 Planilha integrada do Squad
 
-[Acessar a planilha integrada do Squad](https://docs.google.com/spreadsheets/d/1CDWqYvMlq-CDENtBIW1eOqbKSEDw6ydz7UC6hai_NIQ/edit?usp=sharing)
+[Acessar a planilha integrada do Squad](https://docs.google.com/spreadsheets/d/1W8wAsautAbSz0mfe8f1ipkcfVwPBbOHIKEblHu594bQ/edit?usp=drivesdk)
 
 ## ⚙️ Metodologia
 
