@@ -14,7 +14,11 @@ A análise busca identificar problemas relacionados a filas, estoque e pagamento
 | Integrante | Trilha |
 |---|---|
 | Gabriel de Alencar Araujo | Ciência de Dados |
-| Mário Henrique Bezerra Rocha | Ciência de Dados
+| Mário Henrique Bezerra Rocha | Ciência de Dados |
+| Adriele Frazão Gonçalves | Ciência de Dados |
+| Deborah Clarice Lima Silva | Ciência de Dados |
+| Joalisson Fonteles | Automação e IA |
+| Glenda Tereza Matos Ribeiro | Automação e IA |
 
 ## 🛠️ Tecnologias utilizadas
 
